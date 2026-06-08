@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #C9A86A;
+  --color-primary-light: #dfc798;
+  --color-primary-dark: #b08e4f;
+  --color-secondary: #1E1E1E;
+  --color-secondary-light: #2c2c2c;
+  --color-secondary-dark: #121212;
+  --color-bg-light: #FAF8F5;
+  --color-accent: #F5E6C8;
+  --color-accent-light: #f9f0dc;
+  --color-text-main: #222222;
+  --color-text-light: #666666;
+  --color-success-custom: #2E7D32;
+
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --animate-gold-float: gold-float 8s ease-in-out infinite;
+  --animate-fade-in-up: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-pulse-gold: pulse-gold 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-slide-in-right: slide-in-right 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  @keyframes gold-float {
+    0% {
+      transform: translateY(0) translateX(0) rotate(0deg);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.6;
+    }
+    90% {
+      opacity: 0.6;
+    }
+    100% {
+      transform: translateY(-100vh) translateX(50px) rotate(360deg);
+      opacity: 0;
+    }
+  }
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes pulse-gold {
+    0%, 100% {
+      opacity: 1;
+      box-shadow: 0 0 0 0 rgba(201, 168, 106, 0.7);
+    }
+    50% {
+      opacity: .6;
+      box-shadow: 0 0 0 10px rgba(201, 168, 106, 0);
+    }
+  }
+  @keyframes slide-in-right {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+}
+
+/* Base custom styles */
+:root {
+  --font-inter: 'Inter', sans-serif;
+  --font-playfair: 'Playfair Display', serif;
+}
+
+body {
+  background-color: #FAF8F5;
+  color: #222222;
+  font-family: var(--font-inter), sans-serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #1E1E1E;
+}
+::-webkit-scrollbar-thumb {
+  background: #C9A86A;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b08e4f;
+}
+
+/* Glassmorphism Styles */
+.glassmorphism {
+  background: rgba(30, 30, 30, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(201, 168, 106, 0.2);
+}
+
+.glassmorphism-light {
+  background: rgba(250, 248, 245, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(201, 168, 106, 0.15);
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #C9A86A 0%, #F5E6C8 50%, #b08e4f 100%);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #C9A86A 0%, #F5E6C8 50%, #b08e4f 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Ambient glow */
+.gold-glow {
+  box-shadow: 0 10px 30px -10px rgba(201, 168, 106, 0.4);
+}
+
+/* Timeline vertical line */
+.timeline-line {
+  background: linear-gradient(to bottom, #C9A86A 0%, rgba(201, 168, 106, 0.2) 100%);
+}
+
+/* Utility to hide scrollbar on search filter */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
